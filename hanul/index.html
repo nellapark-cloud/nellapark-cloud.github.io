@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하늘성희 | 찬양하는 사람</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+/* VOICE  여행 매거진처럼 밝고 화사한, 따뜻한 찬양 사역자의 홈
+   IDEA   큰 라운드 사진 카드 위에 떠 있는 정보 바, 가로로 넘기는 카드 레일
+   PICTURE 바닷가 사진이 첫 화면 대부분을 차지하는 라운드 히어로
+   COLOUR 순백 바탕 · 바다빛 하늘색(#2f86bf) · 산호빛(#ec7e62) 한 점
+   TYPE   Gowun Dodum 제목(둥글고 부드럽게) + Jost 영문·숫자 + Noto Sans KR 300 본문 */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#1b2a33;--soft:#66757e;
+--green:#2f86bf;--deep:#2f86bf;--terra:#ec7e62;--terra2:#de6a4d;
+--line:#e6eef3;--card:#ffffff;--tint:#f3f8fb;
+--sh:0 26px 60px -30px rgba(40,90,130,.30)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.28;letter-spacing:-.01em;text-wrap:balance;font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-weight:400}
+h2{font-size:clamp(28px,3.4vw,40px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.sec{padding:clamp(56px,8vw,112px) 0}
+.kick{display:block;width:44px;height:3px;background:var(--terra);border-radius:2px;margin-bottom:22px}
+.lead{color:var(--soft);font-size:17px;margin:14px 0 0;max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:0;font:400 15.5px "Noto Sans KR",sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.terra{background:var(--terra);color:#fff;box-shadow:0 12px 26px -12px rgba(236,126,98,.8)}.terra:hover{background:var(--terra2)}
+.green{background:var(--green);color:#fff}
+.line{border:1.5px solid var(--line);color:var(--ink);background:transparent}
+.ico{width:18px;height:18px;flex:none}
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:78px}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo svg{width:38px;height:24px;color:var(--green)}
+.logo b{font:400 19px/1 Jost,sans-serif;letter-spacing:.3em;color:var(--green)}
+.logo small{display:block;font:500 11px/1 "Noto Sans KR";letter-spacing:.3em;color:var(--soft);margin-top:5px}
+.menu{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.menu a{color:var(--soft);padding:8px 0;white-space:nowrap}.menu a:hover{color:var(--ink)}
+.navb{display:flex;gap:10px}.navb .btn{min-height:44px;padding:0 20px;font-size:15px}
+/* hero */
+.hero{position:relative;margin-top:6px}
+.hcard{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:3/1;box-shadow:var(--sh);background:#e9f2f5}
+.hcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+.hcard figcaption{position:absolute;left:clamp(20px,3vw,40px);bottom:clamp(16px,2.4vw,28px);font:400 13px/1 Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(30,60,75,.55)}
+.htxt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;padding:clamp(36px,5vw,64px) clamp(4px,2vw,24px) 0}
+.hero h1{font-size:clamp(34px,4.4vw,56px);font-weight:400;line-height:1.28;letter-spacing:-.02em}
+.hero h1 small{display:block;font:400 clamp(13px,1.1vw,15px)/1 Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--terra);margin-bottom:18px}
+.hero p{font-size:17px;margin:0 0 24px;color:var(--soft)}
+.float{position:relative;z-index:2;margin:clamp(32px,4vw,48px) 0 0;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 22px 50px -26px rgba(40,90,130,.35);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;padding:14px 14px 14px 30px;gap:8px}
+.cell{display:flex;align-items:center;gap:14px;padding:6px 18px 6px 0;border-right:1px solid var(--line)}
+.cell:nth-child(3){border:0}
+.cell .ci{width:42px;height:42px;border-radius:50%;background:var(--tint);display:grid;place-items:center;flex:none;color:var(--green)}
+.cell small{display:block;font-size:12.5px;color:var(--soft);line-height:1.3}
+.cell b{display:block;font-weight:400;font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* credits */
+.credits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:center;padding:clamp(44px,6vw,72px) 0 0;color:#8aa0ad}
+.cr{display:flex;align-items:center;gap:12px;justify-content:center}
+.cr svg{width:34px;height:34px;flex:none}
+.cr b{display:block;font:400 14px/1.1 Jost,"Gowun Dodum",sans-serif;letter-spacing:.16em}
+.cr small{display:block;font-size:10.5px;letter-spacing:.22em;margin-top:5px}
+/* rail */
+.railsec{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.arrows{display:flex;gap:12px;margin-top:36px}
+.arrows button{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer;display:grid;place-items:center}
+.arrows button.nx{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 10px 24px -10px rgba(47,134,191,.7)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 14px}
+.rail::-webkit-scrollbar{display:none}
+.pc{position:relative;flex:none;width:clamp(220px,24vw,268px);aspect-ratio:3/4.25;border-radius:20px;overflow:hidden;scroll-snap-align:start;color:#fff;box-shadow:var(--sh);border:0;padding:0;cursor:pointer;background:#222;text-align:left;font:inherit}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform .7s}
+.pc:hover img{transform:scale(1.06)}
+.pc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(15,35,50,.62))}
+.pc .go{position:absolute;top:14px;right:14px;z-index:1;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);color:#1d2a27;display:grid;place-items:center}
+.pc .cap{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}
+.pc .cap b{display:block;font:500 18px/1.35 "Gowun Dodum","Noto Sans KR",sans-serif}
+.pc .cap small{font-size:14px;opacity:.9}
+.pc.on{outline:3px solid var(--terra);outline-offset:3px}
+#alr .pc img{filter:grayscale(1);transition:transform .7s,filter .6s}
+#alr .pc:hover img,#alr .pc:focus-visible img{filter:none}
+.ph img.a{filter:grayscale(1)}
+
+.vc{aspect-ratio:16/11.5;width:clamp(260px,30vw,340px)}
+/* album detail */
+.detail{margin-top:30px;background:var(--tint);border-radius:24px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px)}
+.detail h3{font-size:clamp(24px,2.6vw,30px)}
+.detail .meta{color:var(--soft);margin:8px 0 22px;font-size:15px}
+ol.tr{list-style:none;margin:0;padding:0;counter-reset:t}
+ol.tr li{counter-increment:t;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+ol.tr li::before{content:counter(t,decimal-leading-zero);color:var(--terra);font:400 14px/1.75 Jost,sans-serif}
+ol.tr li span{color:var(--soft);font:300 14.5px/1.75 Jost,sans-serif;white-space:nowrap}
+ol.tr em{display:block;font-style:normal;color:var(--soft);font-size:13px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,6vw,88px);align-items:center}
+.ph{position:relative;padding:0 0 40px 0}
+.ph img.a{border-radius:26px;aspect-ratio:4/5;object-fit:cover;width:86%;box-shadow:var(--sh)}
+.ph img.b{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:7px solid #fff;box-shadow:var(--sh)}
+.sign{font:400 clamp(44px,5vw,62px)/1 "Mrs Saint Delafield",cursive;color:var(--green);margin:18px 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:30px}
+.fact{font-weight:400;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.fact small{display:block;color:var(--soft);font-size:13.5px;margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{font-weight:400!important;background:var(--tint);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--green);font-weight:500}
+/* gallery */
+.gal{columns:4 220px;column-gap:14px;margin-top:40px}
+.gal button{display:block;width:100%;border:0;padding:0;margin:0 0 14px;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--tint);break-inside:avoid}
+.gal img{width:100%;filter:grayscale(1);transition:transform .7s,filter .6s}
+.gal button:hover img,.gal button:focus-visible img{filter:none}
+.gal button:hover img{transform:scale(1.05)}
+
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,18,16,.94);display:none;align-items:center;justify-content:center;padding:5vh 5vw}
+.lb.on{display:flex}.lb img{max-height:88vh;border-radius:10px}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
+.lb .x{top:18px;right:18px}.lb .pv{left:16px;top:calc(50% - 26px)}.lb .nx{right:16px;top:calc(50% - 26px)}
+/* split cards */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.box{border-radius:26px;overflow:hidden;background:var(--tint);display:flex;flex-direction:column}
+.box>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.box .in{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:16px;flex:1}
+.box h3{font-size:clamp(22px,2.4vw,28px)}
+.ep{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.ep small{color:var(--soft);font:300 14px Jost,sans-serif;white-space:nowrap}
+.opt{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 14%,transparent)}
+.opt input{width:19px;height:19px;accent-color:var(--green)}
+.opt b{flex:1;font-weight:400;font-size:15px}.opt span{font:400 15px Jost,sans-serif;white-space:nowrap}
+.qrow{display:flex;align-items:center;gap:10px}
+.qrow button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.sum{margin-left:auto;font:400 24px Jost,sans-serif;color:var(--green)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+input[type=text],input[type=tel],input[type=email]{font:16px "Noto Sans KR";width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus{outline:none;border-color:var(--green)}
+.bank{font-size:14.5px;color:var(--soft);background:var(--card);border-radius:14px;padding:14px 16px}
+.bank b{color:var(--ink);font-size:16px}
+.out{display:none;white-space:pre-wrap;font-size:14px;background:var(--card);border:1.5px dashed var(--green);border-radius:14px;padding:14px}.out.on{display:block}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.cc{display:flex;align-items:center;gap:16px;border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;transition:border-color .2s}
+.cc:hover{border-color:var(--green)}
+.cc .ci{width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--green);display:grid;place-items:center;flex:none}
+.cc small{display:block;color:var(--soft);font-size:13px}.cc b{font-weight:400;overflow-wrap:anywhere}
+/* footer */
+footer{position:relative;margin-top:clamp(64px,8vw,110px);color:var(--ink);overflow:hidden;background:linear-gradient(180deg,#f3f9fd,#e4f1f9)}
+footer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.55}
+footer::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.9) 70%)}
+.fin{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:clamp(56px,7vw,92px) 0 40px}
+.fl{text-align:center}
+.fl svg{width:56px;height:36px}
+.fl b{display:block;color:var(--green);font:300 clamp(24px,2.8vw,34px)/1 Jost,sans-serif;letter-spacing:.32em;margin:16px 0 14px}
+.fl span{font:400 14px "Gowun Dodum","Noto Sans KR",sans-serif;letter-spacing:.3em;color:var(--soft)}
+.badge{width:130px;height:130px;justify-self:start}
+.badge text{font:400 10px Jost,sans-serif;letter-spacing:.32em;fill:var(--green)}
+.script{justify-self:end;font:400 clamp(34px,4vw,50px)/1 "Mrs Saint Delafield",cursive;text-align:right;transform:rotate(-8deg);color:var(--terra)}
+.fbot{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:22px 0 30px;font-size:13.5px;color:var(--soft)}
+.fbot nav{all:unset;display:flex;flex-wrap:wrap;gap:20px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#alr .pc img{transition:none}.gal img{transition:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.pc img,.gal img{transition:none}.badge g{animation:none!important}}
+@media(max-width:1080px){.menu{display:none}.credits{grid-template-columns:repeat(3,minmax(0,1fr))}.credits .cr:nth-child(n+4){display:none}}
+@media(max-width:900px){.float{border-radius:26px;grid-template-columns:minmax(0,1fr);padding:16px}.htxt{grid-template-columns:minmax(0,1fr)}.hcard{aspect-ratio:16/9}.cell{border:0;border-bottom:1px solid var(--line);padding:8px 4px 12px}.cell:nth-child(3){border:0}.float .btn{width:100%}
+.railsec,.about,.detail,.duo{grid-template-columns:minmax(0,1fr)}.contact{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{columns:2}
+.fin{grid-template-columns:minmax(0,1fr)}.badge,.script{justify-self:center}.script{text-align:center}}
+@media(max-width:600px){.navb .line{display:none}.logo small{display:none}.hcard{aspect-ratio:4/3;border-radius:22px}.hcard>img{object-position:66% 50%}
+.credits{grid-template-columns:repeat(2,minmax(0,1fr))}.credits .cr:nth-child(n+3){display:none}.facts,.grid2,.contact{grid-template-columns:minmax(0,1fr)}.arrows{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mk" viewBox="0 0 60 38"><path d="M2 36 22 6l9 13 6-8 21 25z" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/><path d="M14 36l11-14 7 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></symbol>
+ <symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="tel" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+ <symbol id="cam" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.6C4.2 14.7 3 13 3 11c0-4 4-7 9-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="하늘성희 처음으로"><svg><use href="#mk"/></svg><span><b>HANUL</b><small>하늘성희</small></span></a>
+  <div class="menu"><a href="#album">앨범</a><a href="#about">소개</a><a href="#movie">영상</a><a href="#gallery">사진</a><a href="#lovestory">러브스토리</a><a href="#shop">CD·USB</a></div>
+  <div class="navb"><a class="btn line" href="#contact">사역문의</a><a class="btn terra" href="#album">앨범 듣기</a></div>
+</div></nav>
+
+<header class="hero wrap" id="top">
+  <figure class="hcard" style="margin:0">
+    <img src="img/hero.jpg" alt="바닷가에 선 하늘성희">
+    <figcaption>Love Story · Hanul Sunghee</figcaption>
+  </figure>
+  <div class="htxt">
+    <h1><small>Hanul Sunghee · Worship</small>주님을 알게 된 후<br>보는 세상</h1>
+    <div>
+      <p>찬양하는 사람, 하늘성희입니다.<br>말씀과 묵상이 담긴 노래로 그 놀라운 세상을 나눕니다.</p>
+      <a class="btn terra" href="#album">대표곡 듣기 <svg class="ico"><use href="#ar"/></svg></a>
+    </div>
+  </div>
+  <div class="float">
+    <div class="cell"><span class="ci"><svg class="ico"><use href="#disc"/></svg></span><div><small>최신 싱글</small><b>귀중한 보배합을</b></div></div>
+    <div class="cell"><span class="ci"><svg class="ico"><use href="#mic"/></svg></span><div><small>방송</small><b>러브스토리 Ep.146</b></div></div>
+    <div class="cell"><span class="ci"><svg class="ico"><use href="#cal"/></svg></span><div><small>최근 집회</small><b>복음충신교회 · 6.21</b></div></div>
+    <a class="btn green" href="#contact"><svg class="ico"><use href="#mail"/></svg>집회 초청</a>
+  </div>
+  <div class="credits" aria-label="사역 이력">
+    <div class="cr"><svg viewBox="0 0 40 40"><path d="M20 4l4.6 9.6 10.4 1.4-7.6 7.3 1.9 10.4L20 27.6l-9.3 5.1 1.9-10.4L5 15l10.4-1.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span><b>CBS</b><small>복음성가 금상</small></span></div>
+    <div class="cr"><svg viewBox="0 0 40 40"><path d="M4 16c6-6 10 6 16 0s10 6 16 0M4 24c6-6 10 6 16 0s10 6 16 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>SORIEL</b><small>FEATURING</small></span></div>
+    <div class="cr"><svg viewBox="0 0 60 38" style="width:40px"><use href="#mk"/></svg><span><b>HANEUL</b><small>TRIO · 1998</small></span></div>
+    <div class="cr"><svg viewBox="0 0 40 40"><path d="M6 30a14 14 0 0 1 28 0z" fill="currentColor" opacity=".8"/><path d="M4 34h32" stroke="currentColor" stroke-width="2.4"/></svg><span><b>GRACEVALLEY</b><small>MINISTRY</small></span></div>
+    <div class="cr"><svg viewBox="0 0 40 40"><path d="M20 3 9 18h6L7 28h10v8h6v-8h10l-8-10h6z" fill="currentColor" opacity=".8"/></svg><span><b>보냄과세움</b><small>문화선교</small></span></div>
+  </div>
+</header>
+
+<section class="sec" id="album"><div class="wrap">
+  <div class="railsec">
+    <div class="rv">
+      <span class="kick"></span>
+      <h2>앨범</h2>
+      <p class="lead">한 곡 한 곡에 말씀과 고백을 담았습니다. 앨범을 누르면 수록곡이 열립니다.</p>
+      <div class="arrows"><button class="pv" data-r="alr" aria-label="이전"><svg class="ico" style="transform:scaleX(-1)"><use href="#ar"/></svg></button><button class="nx" data-r="alr" aria-label="다음"><svg class="ico"><use href="#ar"/></svg></button></div>
+    </div>
+    <div class="rail" id="alr"></div>
+  </div>
+  <div class="detail rv" id="det"></div>
+</div></section>
+
+<section class="sec" id="about" style="background:var(--tint)"><div class="wrap about">
+  <div class="ph rv"><img class="a" src="img/p17.jpg" alt="십자가 앞에서 찬양하는 하늘성희"><img class="b" src="img/p02.jpg" alt="하늘성희 프로필"></div>
+  <div class="rv">
+    <span class="kick"></span>
+    <h2>하나님을 찬양하는 사람,<br>하늘성희입니다.</h2>
+    <p class="lead">CBS 창작복음성가 금상팀의 메인보컬로 시작해, 1998년 여성 트리오 ‘하늘’을 거쳐 지금은 Gracevalley Ministry의 문화(찬양)사역자로 섬기고 있습니다.</p>
+    <div class="facts">
+      <div class="fact">방송 ‘하늘성희 러브스토리’ 진행<small>말씀과 묵상이 있는 찬양</small></div>
+      <div class="fact">하늘성희 Love Story 1집<small>여호와는 나의 목자시니, 들으시는 하나님</small></div>
+      <div class="fact">소리엘 5집 · 지명현 X-mas 싱글 피처링<small>천국가는 길모퉁이, Christmas Finale</small></div>
+      <div class="fact">메타빌드 AI 프로젝트 창작곡 40여 곡<small>별 나무 새 시내, 축복, 살려야 해요</small></div>
+      <div class="fact">고양누리합창단 객원싱어<small>Soprano Soloist</small></div>
+      <div class="fact">하늘노래 1집 · 하늘 1집 발매<small>말씀이 있는 찬양집회로 문화선교</small></div>
+    </div>
+    <p class="sign">Hanul Sunghee</p>
+  </div>
+</div></section>
+
+<section class="sec" id="movie"><div class="wrap railsec">
+  <div class="rv">
+    <span class="kick"></span>
+    <h2>영상</h2>
+    <p class="lead">집회 실황과 앨범 수록곡 영상입니다. 누르면 유튜브에서 열립니다.</p>
+    <div class="arrows"><button class="pv" data-r="vr" aria-label="이전"><svg class="ico" style="transform:scaleX(-1)"><use href="#ar"/></svg></button><button class="nx" data-r="vr" aria-label="다음"><svg class="ico"><use href="#ar"/></svg></button></div>
+  </div>
+  <div class="rail" id="vr"></div>
+</div></section>
+
+<section class="sec" id="gallery" style="padding-top:0"><div class="wrap">
+  <div class="rv"><span class="kick"></span><h2>사진</h2><p class="lead">찬양의 자리, 그리고 일상의 쉼.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap duo">
+  <article class="box rv" id="lovestory">
+    <img src="img/p13.jpg" alt="창가 소파에 앉은 하늘성희">
+    <div class="in">
+      <span class="kick" style="margin:0"></span>
+      <h3>하늘성희의 ‘러브스토리’</h3>
+      <p class="lead" style="margin:0">말씀을 읽고, 묵상을 나누고, 그 고백을 찬양으로 올려드리는 방송입니다.</p>
+      <div>
+        <a class="ep" href="https://www.hanulsunghee.com/blog"><span>Episode 146</span><small>2026.07.14</small></a>
+        <a class="ep" href="https://www.hanulsunghee.com/blog"><span>Episode 145</span><small>2026.07.13</small></a>
+      </div>
+      <a class="btn green" href="https://www.hanulsunghee.com/blog" style="align-self:flex-start;margin-top:auto">전체 에피소드 <svg class="ico"><use href="#up"/></svg></a>
+    </div>
+  </article>
+  <article class="box rv" id="shop">
+    <div class="in">
+      <span class="kick" style="margin:0"></span>
+      <h3>Love Story CD · USB</h3>
+      <p class="lead" style="margin:0">사역에 동참하시는 마음으로 구매해 주시면 예수님을 알리는 사역에 큰 도움이 됩니다.</p>
+      <form id="order" novalidate style="display:grid;gap:10px">
+        <div id="opts" style="display:grid;gap:8px"></div>
+        <div class="qrow"><span style="color:var(--soft);font-size:14px">수량</span><button type="button" id="mi" aria-label="수량 줄이기">−</button><b id="q">1</b><button type="button" id="pl" aria-label="수량 늘리기">+</button><span class="sum" id="sum">₩15,000</span></div>
+        <div class="grid2"><input type="text" id="nm" placeholder="이름" autocomplete="name" aria-label="이름"><input type="tel" id="ph" placeholder="전화번호" autocomplete="tel" aria-label="전화번호"></div>
+        <input type="email" id="em" placeholder="이메일 (필수)" autocomplete="email" aria-label="이메일">
+        <input type="text" id="ad" placeholder="받으실 주소" autocomplete="street-address" aria-label="주소">
+        <div class="bank">입금 계좌 · <b>카카오뱅크 3333-36-7823445</b> (예금주 *성희)<br>주문서와 입금 확인 후 택배로 보내드립니다.</div>
+        <button class="btn terra" type="submit">주문서 만들기</button>
+        <div class="out" id="out"></div>
+        <button class="btn line" type="button" id="cp" style="display:none">주문서 복사하기</button>
+      </form>
+    </div>
+  </article>
+</div></section>
+
+<section class="sec" id="contact" style="padding-top:0"><div class="wrap">
+  <div class="rv"><span class="kick"></span><h2>사역문의 · 집회 초청</h2><p class="lead">찬양 집회, 예배 초청, 후원 문의를 기다립니다.</p></div>
+  <div class="contact">
+    <a class="cc" href="mailto:hanulsunghee@gmail.com"><span class="ci"><svg class="ico"><use href="#mail"/></svg></span><span><small>이메일</small><b>hanulsunghee@gmail.com</b></span></a>
+    <a class="cc" href="tel:01073969631"><span class="ci"><svg class="ico"><use href="#tel"/></svg></span><span><small>하늘성희</small><b>010-7396-9631</b></span></a>
+    <a class="cc" href="tel:01083949100"><span class="ci"><svg class="ico"><use href="#tel"/></svg></span><span><small>Charles Lee</small><b>010-8394-9100</b></span></a>
+    <div class="cc"><span class="ci"><svg class="ico"><use href="#chat"/></svg></span><span><small>카카오톡</small><b>hanulsunghee</b></span></div>
+    <a class="cc" href="https://www.instagram.com/hanulsunghee"><span class="ci"><svg class="ico"><use href="#cam"/></svg></span><span><small>인스타그램 · 페이스북</small><b>hanulsunghee · 하늘성희</b></span></a>
+    <a class="cc" href="https://www.youtube.com/@%ED%95%98%EB%8A%98%EC%84%B1%ED%9D%AC"><span class="ci"><svg class="ico"><use href="#play"/></svg></span><span><small>유튜브</small><b>@하늘성희</b></span></a>
+  </div>
+</div></section>
+
+<footer>
+    <div class="wrap">
+    <div class="fin">
+      <svg class="badge" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="60" fill="none" stroke="#2f86bf" stroke-opacity=".5"/><g style="transform-origin:65px 65px;animation:spin 28s linear infinite"><path id="cp2" d="M65 65m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" fill="none"/><text><textPath href="#cp2">PRAISE · WORSHIP · LOVE STORY ·</textPath></text></g><svg x="45" y="52" width="40" height="26"><use href="#mk" style="color:#2f86bf"/></svg></svg>
+      <div class="fl"><svg style="color:#2f86bf"><use href="#mk"/></svg><b>HANUL SUNGHEE</b><span>찬양하는 사람 · 하늘성희</span></div>
+      <div class="script">The Lord is<br>my Shepherd</div>
+    </div>
+    <div class="fbot"><span>© 2026 HanulSunghee · Made with 보냄과세움</span><nav><a href="#album">앨범</a><a href="#about">소개</a><a href="#movie">영상</a><a href="#shop">CD·USB</a><a href="#contact">사역문의</a></nav></div>
+  </div>
+</footer>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><img id="lbi" alt=""><button class="x" id="lbx" aria-label="닫기">×</button><button class="pv" id="lbp" aria-label="이전 사진">‹</button><button class="nx" id="lbn" aria-label="다음 사진">›</button></div>
+
+<script>
+{
+const YT='https://www.youtube.com/watch?v=';
+const AL=[
+ {img:'img/p01.jpg',t:'Love Story',s:'하늘성희 1집',m:'하늘성희 · 정규 1집',yt:'BG-E7X3T69k',tr:[['너의 하나님 여호와가','The Lord Your God','4:04'],['들으시는 하나님','God Who Listens','4:32'],['주님을 사랑하는 것이','Loving The Lord','4:30'],['별 나무 새 시내','Star Tree Bird Brook','4:35'],['여호와는 나의 목자시니','The Lord Is My Shepherd','4:19'],['내 맘이 낙심되며','Just When I Am Disheartened','4:29'],['들으시는 하나님 (with 지명현)','God Who Listens','4:27']]},
+ {img:'img/xmas.jpg',t:'귀중한 보배합을',s:'싱글 · 2025',m:'하늘성희 · 싱글 · 2025. 12. 11',yt:'-56t4pgTXX4',tr:[['귀중한 보배합을','','3:18']]},
+ {img:'img/haneul.jpg',t:'쉼으로 찾는 기쁨',s:'하늘 1집 · 1998',m:'하늘 (여성 트리오) · 1집 · 1998',yt:'qcALXDZ-f9A',tr:[['주 안에서 사는 기쁨','','5:08'],['쉼터','','3:37'],['나의 아이야','','5:03'],['별 나무 새 시내','','4:24'],['하나님만 바라라','','3:44'],['더 큰 일을 보리라','','5:54'],['너는 내 것이라','','4:50'],['살려야 해요','','3:52'],['이제는','','4:51'],['주의 사랑을 나누세요','','2:21']]},
+ {img:'img/p16.jpg',t:'찬양 집회 실황',s:'복음충신교회 · 2026',link:YT+'9fPP_EXWSM8'}
+];
+const ar=document.getElementById('alr'),det=document.getElementById('det');
+ar.innerHTML=AL.map((a,i)=>a.link?`<a class="pc" href="${a.link}"><img src="${a.img}" alt=""><span class="go"><svg class="ico"><use href="#up"/></svg></span><span class="cap"><b>${a.t}</b><small>${a.s}</small></span></a>`:`<button class="pc${i?'':' on'}" data-i="${i}" type="button"><img src="${a.img}" alt="${a.t} 앨범 표지"><span class="go"><svg class="ico"><use href="#up"/></svg></span><span class="cap"><b>${a.t}</b><small>${a.s}</small></span></button>`).join('');
+const pick=i=>{const a=AL[i];ar.querySelectorAll('button.pc').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ det.innerHTML=`<div><h3>${a.t}</h3><p class="meta">${a.m} · ${a.tr.length}곡</p><a class="btn terra" href="${YT+a.yt}">유튜브에서 듣기 <svg class="ico"><use href="#ar"/></svg></a></div><ol class="tr">${a.tr.map(r=>`<li><div>${r[0]}${r[1]?`<em>${r[1]}</em>`:''}</div><span>${r[2]}</span></li>`).join('')}</ol>`};
+ar.addEventListener('click',e=>{const b=e.target.closest('button.pc');if(b)pick(+b.dataset.i)});pick(0);
+
+const V=[['live','9fPP_EXWSM8','찬양 집회 실황','복음충신교회','img/p15.jpg" style="object-position:50% 8%'],['y_love','BG-E7X3T69k','러브스토리 전곡','하늘성희 1집'],['y_xmas','-56t4pgTXX4','귀중한 보배합을','싱글'],['y_haneul','qcALXDZ-f9A','앨범 ‘하늘’ 전곡','하늘 1집'],['y_star','x4aMdxQU_74','별 나무 새 시내','하늘 1집'],['y_joy','zNBhXH_R5mc','주 안에서 사는 기쁨','하늘 1집'],['y_rest','6SksqT_aG_o','쉼터','하늘 1집'],['y_child','Im-aISSv2xg','나의 아이야','하늘 1집'],['y_wait','_RpL-LPdeyk','하나님만 바라라','하늘 1집'],['y_bigger','vOHfkjzydj0','더 큰 일을 보리라','하늘 1집'],['y_mine','HYN02AgqTpM','너는 내 것이라','하늘 1집'],['y_save','vSex1zzgtPg','살려야 해요','하늘 1집'],['y_now','-9j6AqZeRwg','이제는','하늘 1집'],['y_share','zEHoHed9M3s','주의 사랑을 나누세요','하늘 1집'],['y_haneul2','xsHwiK2frV8','쉼으로 찾는 기쁨','하늘']];
+document.getElementById('vr').innerHTML=V.map(v=>`<a class="pc vc" href="${YT+v[1]}"><img loading="lazy" src="${v[4]||'img/'+v[0]+'.jpg'}" alt=""><span class="go"><svg class="ico"><use href="#play"/></svg></span><span class="cap"><b>${v[2]}</b><small>${v[3]}</small></span></a>`).join('');
+
+document.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.dataset.r);r.scrollBy({left:(b.classList.contains('nx')?1:-1)*r.clientWidth*.8,behavior:'smooth'})});
+
+const G=['s01','s12','s02','s07','s10','s16','s03','s21','s05','s25','s11','s35','s06','s28','s08','s20','s09','s13','s14','s15','s17','s18','s19','s22','s23','s24','s26','s27','s29','s30','s31','s32','s33','s34','s36','s04'].map(x=>[x,'']);
+const gal=document.getElementById('gal');
+gal.innerHTML=G.map((g,i)=>`<button type="button" class="${g[1]}" data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img loading="lazy" src="img/${g[0]}.jpg" alt="하늘성희 사진 ${i+1}"></button>`).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let cur=0;
+const show=i=>{cur=(i+G.length)%G.length;lbi.src='img/'+G[cur][0]+'.jpg';lbi.alt='하늘성희 사진 '+(cur+1)};
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.classList.add('on');document.getElementById('lbx').focus()});
+const close=()=>lb.classList.remove('on');
+document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=()=>show(cur-1);document.getElementById('lbn').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+const P=[['Love Story CD',15000],['Love Story USB',25000],['세트 (CD + USB)',30000]];
+const won=n=>'₩'+n.toLocaleString('ko-KR');
+const f=document.getElementById('order');
+document.getElementById('opts').innerHTML=P.map((p,i)=>`<label class="opt"><input type="radio" name="pr" value="${i}" ${i?'':'checked'}><b>${p[0]}</b><span>${won(p[1])}</span></label>`).join('');
+let q=1;const sel=()=>+f.querySelector('input[name=pr]:checked').value;
+const upd=()=>{document.getElementById('q').textContent=q;document.getElementById('sum').textContent=won(P[sel()][1]*q)};
+f.addEventListener('change',upd);
+document.getElementById('mi').onclick=()=>{q=Math.max(1,q-1);upd()};document.getElementById('pl').onclick=()=>{q=Math.min(99,q+1);upd()};
+const out=document.getElementById('out'),cp=document.getElementById('cp');
+f.addEventListener('submit',e=>{e.preventDefault();const em=document.getElementById('em');
+ if(!em.value.trim()){em.focus();em.style.borderColor='var(--terra)';return}em.style.borderColor='';
+ const v=id=>document.getElementById(id).value.trim()||'-';
+ out.textContent=`[하늘성희 Love Story 주문서]\n상품: ${P[sel()][0]} × ${q}\n합계: ${won(P[sel()][1]*q)}\n이름: ${v('nm')} / 전화: ${v('ph')}\n이메일: ${v('em')}\n주소: ${v('ad')}\n입금: 카카오뱅크 3333-36-7823445 (*성희)\n\n→ 복사해서 hanulsunghee@gmail.com 또는 카카오톡 hanulsunghee로 보내 주세요.`;
+ out.classList.add('on');cp.style.display='inline-flex'});
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);cp.textContent='복사되었습니다'}catch(err){cp.textContent='길게 눌러 직접 복사해 주세요'}setTimeout(()=>cp.textContent='주문서 복사하기',2200)};
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
