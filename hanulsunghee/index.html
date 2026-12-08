@@ -508,15 +508,15 @@ body.lock{overflow:hidden}
 <script>
 // ── 앨범 전체 재생목록 (유튜브 뮤직 앨범) ──
 const PLAYLIST = 'OLAK5uy_nXE7Tnth--5jakkdvVzpNCNRsVnrrkQCY';
-// ── 노래 (유튜브 영상 ID) ── 순서대로 목록에 나옵니다.
+// ── 노래 (유튜브 영상 ID) ── 순서대로 목록에 나옵니다. src 가 있으면 유튜브 대신 그 음원 파일(고음질)로 재생합니다.
 const PINNED = [
   // 『Love Story』 2026
-  { id:'1gNi_ZgTFHo', title:'너의 하나님 여호와가', album:'lovestory' },
-  { id:'ZXXH_oHucX4', title:'들으시는 하나님', album:'lovestory' },
-  { id:'RSPYwmBBa6U', title:'주님을 사랑하는 것이', album:'lovestory' },
-  { id:'bWlBPH2fCY0', title:'별 나무 새 시내', album:'lovestory' },
-  { id:'RItjzqZVOwI', title:'여호와는 나의 목자시니', album:'lovestory' },
-  { id:'TWEIAdbN5JE', title:'내 맘이 낙심되며', album:'lovestory' },
+  { id:'1gNi_ZgTFHo', title:'너의 하나님 여호와가', album:'lovestory', src:'audio/lovestory-01.mp3' },
+  { id:'ZXXH_oHucX4', title:'들으시는 하나님', album:'lovestory', src:'audio/lovestory-02.mp3' },
+  { id:'RSPYwmBBa6U', title:'주님을 사랑하는 것이', album:'lovestory', src:'audio/lovestory-03.mp3' },
+  { id:'bWlBPH2fCY0', title:'별 나무 새 시내', album:'lovestory', src:'audio/lovestory-04.mp3' },
+  { id:'RItjzqZVOwI', title:'여호와는 나의 목자시니', album:'lovestory', src:'audio/lovestory-05.mp3' },
+  { id:'TWEIAdbN5JE', title:'내 맘이 낙심되며', album:'lovestory', src:'audio/lovestory-06.mp3' },
   { id:'y60N--0OKbE', title:'별 나무 새 시내 (Instrumental)', album:'lovestory' },
   { id:'sxS5Wi58m4c', title:'들으시는 하나님 (Instrumental)', album:'lovestory' },
   { id:'YaNZKyHyZ8M', title:'여호와는 나의 목자시니 (Instrumental)', album:'lovestory' },
@@ -1018,6 +1018,40 @@ const $ = id => document.getElementById(id);
 const fmt = t => { t = Math.max(0, Math.floor(t||0)); return Math.floor(t/60) + ':' + String(t%60).padStart(2,'0'); };
 let player=null, ready=false, songs=[], order=[], cur=0, playing=false, started=false, timer=null, filterKey='all', lastNp=-1;
 let shuffle=false, repeat='all', hist=[];
+// ── 음원 파일 재생기 (src 가 있는 곡) + 유튜브 재생기를 하나로 묶음 ──
+const au = new Audio(); au.preload = 'none';
+let useAu = false;
+const P = {
+  load(s){
+    if (s.src) { useAu = true; try { player && player.stopVideo(); } catch(e){} au.src = s.src; au.play().catch(() => { playing = false; render(); }); }
+    else { useAu = false; au.pause(); player.loadVideoById(s.id); }
+    mediaMeta(s);
+  },
+  play(){ useAu ? au.play().catch(()=>{}) : player.playVideo(); },
+  pause(){ useAu ? au.pause() : player.pauseVideo(); },
+  stop(){ if (useAu) { au.pause(); au.currentTime = 0; } else player.stopVideo(); },
+  seek(t){ if (useAu) au.currentTime = t; else player.seekTo(t, true); },
+  time(){ return useAu ? au.currentTime : (player && player.getCurrentTime ? player.getCurrentTime() : 0); },
+  dur(){ return useAu ? (isFinite(au.duration) ? au.duration : 0) : (player && player.getDuration ? player.getDuration() : 0); }
+};
+const canPlay = i => songs.length && (ready || (songs[i] && songs[i].src));
+function auState(){ if (!useAu) return; playing = !au.paused && !au.ended; clearInterval(timer); if (playing) timer = setInterval(tick, 500); else tick(); render(); }
+au.addEventListener('play', auState); au.addEventListener('pause', auState); au.addEventListener('loadedmetadata', tick);
+au.addEventListener('ended', () => { if (!useAu || !started) return; if (repeat === 'one') { au.currentTime = 0; au.play(); } else step(1, true); });
+au.addEventListener('error', () => { if (useAu && started && au.src) { const s = songs[cur]; if (s && s.id && ready) { useAu = false; player.loadVideoById(s.id); } else setTimeout(() => step(1, true), 800); } });
+// 잠금화면·이어폰 버튼 조작
+function mediaMeta(s){
+  if (!('mediaSession' in navigator) || !s) return;
+  coverOf(s).then(u => { try { navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: '하늘성희', album: s.album ? s.album.title : '', artwork: u ? [{ src: new URL(u, location.href).href, sizes:'512x512' }] : [] }); } catch(e){} });
+}
+if ('mediaSession' in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler('play', () => P.play());
+    navigator.mediaSession.setActionHandler('pause', () => P.pause());
+    navigator.mediaSession.setActionHandler('previoustrack', () => step(-1));
+    navigator.mediaSession.setActionHandler('nexttrack', () => step(1));
+  } catch(e){}
+}
 try { shuffle = localStorage.getItem('hs.shuffle')==='1'; repeat = localStorage.getItem('hs.repeat') || 'all'; } catch(e){}
 
 function subOf(s){ const a = s.album; return a ? a.title + (a.year ? ' · ' + a.year : '') : '하늘성희'; }
@@ -1097,15 +1131,15 @@ function render(){
   });
 }
 function playAt(i, back){
-  if (!ready || !songs.length) return;
+  if (!canPlay((i + songs.length) % songs.length)) return;
   if (started && !back && hist[hist.length-1] !== cur) { hist.push(cur); if (hist.length > 100) hist.shift(); }
   cur = (i + songs.length) % songs.length; started = true;
   const k = order.indexOf(cur); if (k >= limit) { limit = k + 1; buildList(); }
-  player.loadVideoById(songs[cur].id); render();
+  P.load(songs[cur]); render();
 }
 function step(d, auto){
   const list = order.length ? order : songs.map((s,i)=>i);
-  if (d < 0 && started && player.getCurrentTime && player.getCurrentTime() > 3) { player.seekTo(0, true); return; }
+  if (d < 0 && started && P.time() > 3) { P.seek(0); return; }
   if (d < 0 && shuffle && hist.length) return playAt(hist.pop(), true);
   if (shuffle && list.length > 1) {
     const pool = list.filter(i => i !== cur && !hist.slice(-Math.floor(list.length/2)).includes(i));
@@ -1114,17 +1148,16 @@ function step(d, auto){
   }
   const k = list.indexOf(cur);
   const n = (k < 0 ? 0 : k) + d;
-  if (auto && repeat === 'off' && n >= list.length) { player.stopVideo(); playing = false; render(); tick(); return; }
+  if (auto && repeat === 'off' && n >= list.length) { P.stop(); playing = false; render(); tick(); return; }
   playAt(list[(n + list.length) % list.length]);
 }
 function toggle(){
-  if (!ready || !songs.length) return;
+  if (!songs.length) return;
   if (!started) return playAt(order[0] ?? 0);
-  playing ? player.pauseVideo() : player.playVideo();
+  playing ? P.pause() : P.play();
 }
 function tick(){
-  if (!ready) return;
-  const d = player.getDuration ? player.getDuration() : 0, t = player.getCurrentTime ? player.getCurrentTime() : 0;
+  const d = P.dur(), t = P.time();
   const w = d ? (t/d*100)+'%' : '0%';
   $('npProg').style.width = w; $('dProg').style.width = w;
   if (!dragging) { $('fProg').style.width = w; $('fKnob').style.left = w; $('fCur').textContent = fmt(t); }
@@ -1140,7 +1173,7 @@ async function loadSongs(plIds){
     const p = PINNED.find(x => x.id === id);
     const fromPl = (plIds || []).includes(id) && !p;
     const title = p && p.title ? p.title : '';
-    return { id, fixed:!!title, title: title || '…', album: fromPl ? treasure : (p && p.album ? ALBUMS.find(a => a.key === p.album) : (title ? albumOf(title) : null)), fromPl };
+    return { id, src: p && p.src, fixed:!!title, title: title || '…', album: fromPl ? treasure : (p && p.album ? ALBUMS.find(a => a.key === p.album) : (title ? albumOf(title) : null)), fromPl };
   });
   buildShelf(); buildList();
   await Promise.all(songs.map(async s => {
@@ -1169,8 +1202,9 @@ window.onYouTubeIframeAPIReady = function(){
           if ((pl && pl.length) || ++tries > 24) { clearInterval(wait); try { player.stopVideo(); } catch(e){} loadSongs(pl || []); }
         }, 250);
       },
-      onError: () => { if (started) setTimeout(() => step(1, true), 800); },
+      onError: () => { if (!useAu && started) setTimeout(() => step(1, true), 800); },
       onStateChange: e => {
+        if (useAu) return;
         playing = (e.data === YT.PlayerState.PLAYING);
         if (e.data === YT.PlayerState.ENDED && started) { if (repeat === 'one') { player.seekTo(0, true); player.playVideo(); } else step(1, true); return; }
         clearInterval(timer); if (playing) timer = setInterval(tick, 500); else tick();
@@ -1186,9 +1220,9 @@ $('next').addEventListener('click', () => step(1));
 $('dNext').addEventListener('click', () => step(1));
 $('playAll').addEventListener('click', () => { setFilter('all'); playAt(0); });
 $('npBar').addEventListener('click', e => {
-  if (!ready || !started) return;
-  const r = e.currentTarget.getBoundingClientRect(), d = player.getDuration();
-  if (d) player.seekTo((e.clientX - r.left) / r.width * d, true);
+  if (!started) return;
+  const r = e.currentTarget.getBoundingClientRect(), d = P.dur();
+  if (d) P.seek((e.clientX - r.left) / r.width * d);
 });
 $('play').innerHTML = PLAY_I('#FFFFFF'); $('dPlay').innerHTML = PLAY_I('#FFFFFF'); $('fPlay').innerHTML = PLAY_I('#FFFFFF').replace(/18/g,'26');
 jacket($('npJk'), ALBUMS[0]);
@@ -1223,7 +1257,7 @@ function showVideo(i, play){
 }
 function playVideo(){
   const box = $('vbox'); if (box.querySelector('iframe')) return;
-  if (playing) player.pauseVideo();
+  if (playing) P.pause();
   const f = document.createElement('iframe');
   f.src = 'https://www.youtube.com/embed/' + VIDEOS[vIdx].id + '?autoplay=1&rel=0&playsinline=1';
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = VIDEOS[vIdx].title.replace(/<br>/g,' ');
@@ -1284,8 +1318,8 @@ markModes();
 function seekPos(e){ const r = $('fBar').getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); }
 $('fBar').addEventListener('pointerdown', e => { if (!started) return; dragging = true; $('fBar').setPointerCapture(e.pointerId); moveSeek(e); });
 $('fBar').addEventListener('pointermove', e => { if (dragging) moveSeek(e); });
-function moveSeek(e){ const p = seekPos(e), d = player.getDuration() || 0; $('fProg').style.width = $('fKnob').style.left = (p*100) + '%'; $('fCur').textContent = fmt(p*d); }
-$('fBar').addEventListener('pointerup', e => { if (!dragging) return; dragging = false; const d = player.getDuration(); if (d) player.seekTo(seekPos(e) * d, true); });
+function moveSeek(e){ const p = seekPos(e), d = P.dur() || 0; $('fProg').style.width = $('fKnob').style.left = (p*100) + '%'; $('fCur').textContent = fmt(p*d); }
+$('fBar').addEventListener('pointerup', e => { if (!dragging) return; dragging = false; const d = P.dur(); if (d) P.seek(seekPos(e) * d); });
 $('fBar').addEventListener('pointercancel', () => { dragging = false; });
 let sy = null;
 $('full').addEventListener('touchstart', e => { if (e.target.closest('.fbar') || (lyOn && e.target.closest('.lyr'))) return; sy = e.touches[0].clientY; }, { passive:true });
@@ -1309,7 +1343,7 @@ function buildLyrics(){
     const text = m ? m[3] : line.trim();
     if (!text) { p.className = 'gap'; box.appendChild(p); return; }
     p.textContent = text;
-    if (m) { const t = (+m[1]) * 60 + parseFloat(m[2].replace(':','.')); lyLines.push({ t, el:p }); p.addEventListener('click', () => { if (started) { player.seekTo(t, true); if (!playing) player.playVideo(); } }); }
+    if (m) { const t = (+m[1]) * 60 + parseFloat(m[2].replace(':','.')); lyLines.push({ t, el:p }); p.addEventListener('click', () => { if (started) { P.seek(t); if (!playing) P.play(); } }); }
     box.appendChild(p);
   });
   box.scrollTop = 0;
@@ -1328,12 +1362,12 @@ function syncLyrics(t){
 function setLy(v){
   lyOn = v; $('full').classList.toggle('ly', v); $('fLy').classList.toggle('on', v); $('fLy').setAttribute('aria-pressed', v);
   try { localStorage.setItem('hs.lyrics', v ? '1' : '0'); } catch(e){}
-  if (v) { buildLyrics(); syncLyrics(player && player.getCurrentTime ? player.getCurrentTime() : 0); }
+  if (v) { buildLyrics(); syncLyrics(P.time()); }
 }
 $('fLy').addEventListener('click', () => setLy(!lyOn));
 ['wheel','touchmove'].forEach(ev => $('fLyr').addEventListener(ev, () => { lyUser = Date.now(); }, { passive:true }));
 setLy(lyOn);
-setInterval(() => { if (lyOn && started && $('full').classList.contains('open') && player && player.getCurrentTime) syncLyrics(player.getCurrentTime()); }, 250);
+setInterval(() => { if (lyOn && started && $('full').classList.contains('open')) syncLyrics(P.time()); }, 250);
 
 $('showAll').addEventListener('click', () => { filterKey = 'all'; limit = Infinity; markFilter(); buildList(); });
 $('moreBtn').addEventListener('click', () => { limit += PAGE; buildList(); });
