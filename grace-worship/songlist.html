@@ -183,17 +183,7 @@ tr[hidden]{display:none}
   </div>
 </div></section>
 
-<style>
-.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-.evc{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.evc .when{font-size:13px;color:var(--sky);font-weight:600}
-@media(max-width:700px){.ev{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band"><div class="wrap">
-  <h2><span class="ic" aria-hidden="true"><svg><use href="#i-church"/></svg></span>특별집회와 연합예배</h2>
-  <p class="lead">'주일 파워포인트' 폴더에 함께 있던 집회 PPT입니다. 날짜는 파일이 마지막으로 저장된 날을 기준으로 잡았습니다.</p>
-  <div class="ev" id="ev"></div>
-</div></section>
+
 
 
 
@@ -253,18 +243,7 @@ const W=[
  {y:2026,d:'12/6',src:'im',s:['내 눈 주의 영광을 보네','내 맘의 눈을 여소서','일어나라 주의 백성','예수 나의 첫사랑 되시네'],p:'주가 보이신 생명의 길'},
  {y:2026,d:'12/13',src:'im',s:['주님 큰 영광 받으소서','예수로 나의 구주 삼고','주의 음성을 내가 들으니','주가 보이신 생명의 길'],p:'주와 같이 길 가는 것'}
 ];
-const EV=[
- {w:'2022년 4월 11일',t:'고난주간 연합 특별기도회',s:['만왕의 왕 내 주께서','나를 지으신 주님','저 높은 곳을 향하여']},
- {w:'2022년 4월 14일',t:'고난주간 찬양',s:['예수 십자가에 흘린 피로써','십자가를 질 수 있나','은혜']},
- {w:'4월 13일 (연도 모름)',t:'찬양 (0413찬양ppt)',s:['다 표현 못 해도','약할 때 강함 되시네','주 달려 죽은 십자가']},
- {w:'2022년 9월',t:'유스비전컴 찬양',s:['하나님의 부르심','나 기뻐하리','하늘 위에 주님 밖에','생명 주께 있네','내 모든 삶의 행동 주 안에','은혜']},
- {w:'2023년 3월 24일 저녁',t:'옹달샘 캠프 1일차',s:['은혜로다','놀라우신 은혜','주 신실하심 놀라워','날 깨우시네','I Will Run to You','외치네 깊은 곳에서','내 모습 이대로','시선','우리 함께 기도해']},
- {w:'2023년 3월 25일 오전',t:'옹달샘 캠프 2일차',s:['찬양의 제사 드리며','주 신실하심 놀라워','날 깨우시네','성령의 불타는 교회','I Will Run to You','외치네 깊은 곳에서','시선','내가 주인 삼은','그 사랑']},
- {w:'2023년 3월 25일 저녁',t:'옹달샘 캠프 2일차',s:['외치네 깊은 곳에서','날 깨우시네','I Will Run to You','놀라우신 은혜','내 마음 다해','내 모습 이대로','내 삶 드리리','부르신 곳에서','전능하신 나의 주 하나님','나는 믿네']},
- {w:'2023년 4월 3일',t:'고난주간 연합기도회',s:['유월절 어린양의 피로 (난 주 보혈 아래 있네)','보혈을 지나']},
- {w:'2023년 4월 6일',t:'겟세마네 기도',s:['겟세마네 기도 (오세광)']},
- {w:'2023년 6월',t:'장년 연합 찬양 기도회',s:['내 맘의 눈을 여소서','멈출 수 없네','마지막 날에','불을 내려주소서','하나님의 은혜','주만 바라볼찌라','부족함 없네']}
-];
+const EV=[];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=t=>t.replace(/\s*\(.*\)/,'').replace(/\s/g,'');
 const nm=t=>t.replace(/\s*\(.*\)/,'');
@@ -313,12 +292,12 @@ function renderAbc(L){
   const ks=Object.keys(c).sort((a,b)=>n[a].localeCompare(n[b],'ko'));
   const g={};ks.forEach(k=>{const i=ini(n[k]);(g[i]=g[i]||[]).push(k)});
   const order=[...new Set(CH)].filter(i=>g[i]).concat(g['A-Z']?['A-Z']:[]);
-  document.getElementById('abcLead').textContent=(cur==='all'?'전체 기간':cur+'년')+' 동안 부른 곡 '+ks.length+'곡입니다'+(cur==='all'?' (여는 찬송·설교 후 찬송·특별집회 포함)':' (여는 찬송·설교 후 찬송 포함)')+'. 곡을 누르면 아래 날짜별 목록에서 찾아 줍니다.';
+  document.getElementById('abcLead').textContent=(cur==='all'?'전체 기간':cur+'년')+' 동안 부른 곡 '+ks.length+'곡입니다'+' (여는 찬송·설교 후 찬송 포함)'+'. 곡을 누르면 아래 날짜별 목록에서 찾아 줍니다.';
   document.getElementById('jump').innerHTML=order.map(i=>`<a href="#g-${i}">${i}</a>`).join('');
   document.getElementById('abc').innerHTML=order.map(i=>`<div class="grp" id="g-${i}"><h3>${i}</h3><ul>${g[i].map(k=>`<li class="${c[k]>1?'hot':''}"><button type="button" data-k="${esc(n[k])}">${esc(n[k])}</button><em>${c[k]}회</em></li>`).join('')}</ul></div>`).join('');
 }
 document.getElementById('abc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q.value=b.dataset.k;filter();document.getElementById('q').scrollIntoView({behavior:'smooth',block:'start'})});
-document.getElementById('ev').innerHTML=EV.map(e=>`<div class="evc"><div class="when"><svg style="width:15px;height:15px;vertical-align:-2px;margin-right:4px"><use href="#i-mic"/></svg>${esc(e.w)}</div><h3>${esc(e.t)}</h3><div>${e.s.map(t=>chip(t)).join('')}</div></div>`).join('');
+
 render();
 }
 </script>
