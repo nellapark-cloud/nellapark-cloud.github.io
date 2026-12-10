@@ -192,6 +192,7 @@ footer{background:var(--footer);color:var(--footer-ink);padding:48px 24px 24px}
 <a href="#about">소개</a>
 <a href="#members">멤버</a>
 <a href="#ministry">사역</a>
+<a href="#songlist">송리스트</a>
 <a href="#videos">영상</a>
 <a href="#join">함께하기</a>
 <a href="https://sejonggrace.com/" class="home-link">은혜교회 홈 ›</a>
@@ -201,6 +202,7 @@ footer{background:var(--footer);color:var(--footer-ink);padding:48px 24px 24px}
 <a href="#about" data-close-menu>소개<span aria-hidden="true">›</span></a>
 <a href="#members" data-close-menu>멤버<span aria-hidden="true">›</span></a>
 <a href="#ministry" data-close-menu>사역<span aria-hidden="true">›</span></a>
+<a href="#songlist" data-close-menu>송리스트<span aria-hidden="true">›</span></a>
 <a href="#videos" data-close-menu>영상<span aria-hidden="true">›</span></a>
 <a href="#join" data-close-menu>함께하기<span aria-hidden="true">›</span></a>
 <a href="https://sejonggrace.com/" class="home-link">은혜교회 홈으로</a>
@@ -372,6 +374,38 @@ footer{background:var(--footer);color:var(--footer-ink);padding:48px 24px 24px}
 </div>
 </section>
 
+<!-- 송리스트 -->
+<style>
+.sl-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(30,80,120,.10)}
+.sl-art{background:linear-gradient(135deg,var(--sky) 0%,var(--sky-soft) 60%,#fff 100%);display:flex;align-items:center;justify-content:center;padding:28px;min-height:240px}
+.sl-art svg{width:100%;max-width:340px;height:auto}
+.sl-info{padding:32px 30px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.sl-info h3{font-size:24px;margin:0}
+.sl-info p{margin:0;color:#4a5a6e;line-height:1.7}
+.sl-facts{display:flex;flex-wrap:wrap;gap:8px}
+.sl-facts span{font-size:13px;font-weight:700;color:var(--accent);background:var(--sky-soft);border-radius:999px;padding:5px 12px}
+@media(max-width:760px){.sl-card{grid-template-columns:minmax(0,1fr)}.sl-art{min-height:180px}}
+</style>
+<section id="songlist" class="sec">
+<div class="wrap">
+<div class="sec-head">
+<span class="tag" style="align-self:flex-start">SONG LIST · 송리스트</span>
+<h2 class="h2">우리가 불러 온 찬양</h2>
+</div>
+<div class="sl-card">
+<div class="sl-art" aria-hidden="true">
+<svg viewBox="0 0 320 200"><circle cx="230" cy="96" r="86" fill="#fff" opacity=".7"/><g stroke="#8fc3ea" stroke-width="1.4"><line x1="16" x2="306" y1="60" y2="60"/><line x1="16" x2="306" y1="74" y2="74"/><line x1="16" x2="306" y1="88" y2="88"/><line x1="16" x2="306" y1="102" y2="102"/><line x1="16" x2="306" y1="116" y2="116"/></g><g fill="#1F7AB8"><ellipse cx="88" cy="116" rx="10" ry="7.5" transform="rotate(-20 88 116)"/><rect x="96" y="62" width="2.6" height="54" rx="1"/><ellipse cx="150" cy="102" rx="10" ry="7.5" transform="rotate(-20 150 102)"/><rect x="158" y="48" width="2.6" height="54" rx="1"/><ellipse cx="200" cy="88" rx="10" ry="7.5" transform="rotate(-20 200 88)"/><rect x="208" y="34" width="2.6" height="54" rx="1"/><path d="M158 48 L210.6 34 L210.6 42 L158 56 Z"/></g><g fill="#3A9AD9"><ellipse cx="262" cy="74" rx="10" ry="7.5" transform="rotate(-20 262 74)"/><rect x="270" y="22" width="2.6" height="52" rx="1"/><path d="M272.6 22 q14 8 8 26 q2-14-8-16z"/></g><g fill="#fff" stroke="#8fc3ea" stroke-width="1.4"><rect x="40" y="140" width="120" height="40" rx="10"/><rect x="172" y="140" width="110" height="40" rx="10"/></g><g fill="#1F7AB8" font-family="Pretendard,system-ui,sans-serif" font-weight="700" font-size="13"><text x="100" y="165" text-anchor="middle">주일 찬양</text><text x="227" y="165" text-anchor="middle">가나다순</text></g></svg>
+</div>
+<div class="sl-info">
+<h3>주일예배 송리스트</h3>
+<p>주일예배와 특별집회에서 불렀던 곡을 날짜별로 모았어요. 곡을 가나다순으로 찾아볼 수 있고, 자주 부른 곡도 한눈에 보여요. 다음 주 콘티를 짤 때 참고해 주세요.</p>
+<div class="sl-facts"><span>2022 ~ 2026</span><span>가나다순 곡 목록</span><span>자주 부른 곡</span><span>곡 검색</span></div>
+<div class="btns" style="display:flex;flex-wrap:wrap;gap:10px"><a href="songlist.html" class="btn btn-primary">송리스트 열기 <span aria-hidden="true">›</span></a></div>
+</div>
+</div>
+</div>
+</section>
+
 <!-- 영상 -->
 <section id="videos" class="sec" style="background:#FFFFFF">
 <div class="wrap">
@@ -435,6 +469,7 @@ footer{background:var(--footer);color:var(--footer-ink);padding:48px 24px 24px}
 <a href="#about">소개</a>
 <a href="#members">멤버</a>
 <a href="#ministry">사역</a>
+<a href="#songlist">송리스트</a>
 <a href="#join">함께하기</a>
 </div>
 <div class="ft-col">

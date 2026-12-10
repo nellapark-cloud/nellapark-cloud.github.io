@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주일예배 송리스트 · 그레이스워십</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="주일예배 송리스트 · 그레이스워십">
+<meta property="og:image" content="og.png">
+<meta name="claude:search" content="2022년부터 2026년까지 주일예배와 특별집회에서 부른 찬양 곡을 날짜별로 모은 송리스트 페이지입니다. 연도별로 주일마다 부른 곡, 여러 번 부른 곡 순위, 여는 찬송과 설교 후 찬송, 연합집회 곡 목록을 봅니다. 곡 이름으로 찾아볼 수 있는 밝고 깔끔한 찬양 콘티 기록장 형태입니다.">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 정돈된 예배 기록장
+   IDEA: 찬양팀 콘티 노트 — 주일마다 한 줄씩 쌓이는 곡 기록
+   PICTURE: 연도별 주일 띠와 많이 부른 곡 막대
+   COLOUR and TYPE: 흰 바탕, 먹색 글, 교회 하늘색 주색, 주황 강조 / Pretendard 하나로 제목·본문
+   LAYOUT: 머리말 → 연도 선택 → 주일 띠 → 많이 부른 곡 → 날짜별 표 → 특별집회 → 확인 사항 */
+:root{color-scheme:light;--bg:#fff;--ink:#1c2330;--mut:#667085;--line:#e6eaf0;--sky:#2f7fc1;--skyl:#eaf3fb;--or:#d9772b;--orl:#fdf1e6;--soft:#f6f8fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pretendard",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:26px;margin-bottom:6px}h3{font-size:19px;margin:0 0 4px}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.lead{color:var(--mut);margin:4px 0 0}
+.ic{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--skyl);color:var(--sky);margin-right:10px;vertical-align:-8px}.ic svg{width:20px;height:20px}
+h2{display:flex;align-items:center}.note{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" />
+  <circle cx="6" cy="18" r="3" />
+  <circle cx="18" cy="16" r="3" /></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V6" />
+  <path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+  <path d="M12 12H3" />
+  <path d="M16 6H3" />
+  <path d="M12 18H3" /></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" /></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" /></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-church" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9h4" />
+  <path d="M12 7v5" />
+  <path d="M14 22v-4a2 2 0 0 0-4 0v4" />
+  <path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22" />
+  <path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7" /></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <line x1="12" x2="12" y1="8" y2="12" />
+  <line x1="12" x2="12.01" y1="16" y2="16" /></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12" />
+  <path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5" />
+  <circle cx="16" cy="7" r="5" /></symbol></svg>
+
+<style>
+.top{background:var(--skyl);padding-bottom:30px}
+.back{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;margin-bottom:14px;border-radius:999px;background:#fff;color:var(--sky);font-weight:600;font-size:14px;text-decoration:none}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:center}.art{width:100%;height:auto}
+@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr)}.art{max-width:260px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.st{background:#fff;border-radius:14px;padding:14px 16px}
+.st b{display:block;font:700 clamp(24px,3.4vw,32px)/1.1 "Pretendard",system-ui,sans-serif;color:var(--sky)}
+.st span{font-size:13px;color:var(--mut)}
+.years{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.years button{font:600 15px "Pretendard",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #cfe0f2;background:#fff;color:var(--ink);cursor:pointer}
+.years button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.years button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band top"><div class="wrap">
+  <a class="back" href="./">‹ 그레이스워십</a>
+  <div class="hd"><div>
+  <h1>주일예배 송리스트</h1>
+  <p class="lead">맥북과 아이맥에 있는 주일예배 PPT를 모두 모아 정리했습니다. 곡 이름은 PPT의 첫 가사 줄을 따랐습니다.</p>
+  </div><svg class="art" viewBox="0 0 320 200" aria-hidden="true">
+  <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3f5"/><stop offset="1" stop-color="#eaf3fb"/></linearGradient></defs>
+  <circle cx="230" cy="96" r="88" fill="url(#gA)"/>
+  <g stroke="#9cc3e6" stroke-width="1.4"><line x1="20" x2="310" y1="60" y2="60"/><line x1="20" x2="310" y1="74" y2="74"/><line x1="20" x2="310" y1="88" y2="88"/><line x1="20" x2="310" y1="102" y2="102"/><line x1="20" x2="310" y1="116" y2="116"/></g>
+  <g fill="#2f7fc1">
+    <ellipse cx="88" cy="116" rx="10" ry="7.5" transform="rotate(-20 88 116)"/><rect x="96" y="62" width="2.6" height="54" rx="1"/>
+    <ellipse cx="150" cy="102" rx="10" ry="7.5" transform="rotate(-20 150 102)"/><rect x="158" y="48" width="2.6" height="54" rx="1"/>
+    <ellipse cx="200" cy="88" rx="10" ry="7.5" transform="rotate(-20 200 88)"/><rect x="208" y="34" width="2.6" height="54" rx="1"/>
+    <path d="M158 48 L210.6 34 L210.6 42 L158 56 Z"/>
+  </g>
+  <g fill="#d9772b"><ellipse cx="262" cy="74" rx="10" ry="7.5" transform="rotate(-20 262 74)"/><rect x="270" y="22" width="2.6" height="52" rx="1"/><path d="M272.6 22 q14 8 8 26 q2-14-8-16z"/></g>
+</svg></div>
+  <div class="stats" id="stats"></div>
+  <div class="years" id="years" role="group" aria-label="연도 선택"></div>
+</div></header>
+
+<style>
+.abc{columns:3 240px;column-gap:28px;margin-top:16px}
+.grp{break-inside:avoid;margin-bottom:16px}
+.grp h3{font-size:22px;color:var(--sky);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:3px 0;font-size:15px}
+.grp button{all:unset;cursor:pointer;min-height:28px;line-height:1.4;text-align:left}
+.grp button:hover,.grp button:focus-visible{color:var(--sky);text-decoration:underline}
+.grp em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
+.grp li.hot em{color:var(--or);font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.jump a{min-width:36px;min-height:36px;display:grid;place-items:center;border-radius:10px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600}
+</style>
+<section class="band" id="abcSec"><div class="wrap">
+  <h2><span class="ic" aria-hidden="true"><svg><use href="#i-list"/></svg></span>불렀던 곡 가나다순</h2>
+  <p class="lead" id="abcLead"></p>
+  <div class="jump" id="jump"></div>
+  <div class="abc" id="abc"></div>
+</div></section>
+
+<style>
+.strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
+.day{flex:none;width:62px;scroll-snap-align:start;text-align:center;border-radius:12px;padding:10px 4px;font-size:13px;line-height:1.3;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.day b{display:block;font:700 17px "Pretendard",system-ui,sans-serif}
+.day.mb{background:#eef4fb;border-color:#cfe0f2}.day.im{background:var(--sky);border-color:var(--sky);color:#fff}
+.day.kt{background:var(--orl);border-color:#f3cfaa}.day.dup{background:var(--soft);color:var(--mut)}
+.day.none{background:#fff;color:#a0a8b5;border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+</style>
+<section class="band" style="padding-bottom:10px"><div class="wrap">
+  <h2><span class="ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>주일별 자료 현황</h2>
+  <p class="lead">날짜를 누르면 그 주일 곡 목록으로 내려갑니다.</p>
+  <div class="strip" id="strip"></div>
+  <div class="legend">
+    <span><i style="background:#eef4fb"></i>맥북 PPT</span>
+    <span><i style="background:var(--sky)"></i>아이맥 PPT</span>
+    <span><i style="background:var(--orl)"></i>찬양 콘티(PDF)</span>
+    <span><i style="background:var(--soft)"></i>앞 주일과 같은 파일</span>
+    <span><i style="border-style:dashed"></i>열지 못함 · 파일 없음</span>
+  </div>
+</div></section>
+
+<style>
+.rank{display:grid;gap:8px;margin-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 2.6em;gap:12px;align-items:center;font-size:15px}
+.bar{height:22px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);border-radius:8px;transition:width .6s}
+.row.pm .bar i{background:var(--sky)}
+.row em{font-style:normal;text-align:right;font-weight:600}
+.row small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 2.6em}.bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band"><div class="wrap">
+  <h2><span class="ic" aria-hidden="true"><svg><use href="#i-chart"/></svg></span>여러 번 부른 곡</h2>
+  <p class="lead" id="rankLead"></p>
+  <div class="rank" id="rank"></div>
+</div></section>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.tools{position:relative}.sic{position:absolute;left:14px;top:12px;width:20px;height:20px;color:var(--mut)}.sic svg{width:20px;height:20px}
+.tools input{padding-left:44px!important;flex:1 1 240px;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;min-height:44px}
+.tools input:focus{outline:2px solid var(--sky);outline-offset:1px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.yr td{background:var(--skyl);font:700 18px "Pretendard",system-ui,sans-serif;padding:10px}
+td.d{white-space:nowrap;font-weight:600}td.d small{display:block;font-weight:400;color:var(--mut);font-size:12px;white-space:normal}
+.chip{display:inline-block;background:var(--skyl);border-radius:999px;padding:3px 11px;margin:2px 4px 2px 0;font-size:14px}
+.chip.rep{background:var(--orl);color:#8a4410}
+.chip.pc{background:#fff;border:1px solid var(--line)}
+.open{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+tr[hidden]{display:none}
+.empty{padding:20px;text-align:center;color:var(--mut)}
+@media(max-width:600px){.stack td{padding-inline-start:5.5em}.stack td::before{width:5em;margin-inline-start:-5.5em;color:var(--mut);font-size:12px}.stack tr.yr td{padding-inline-start:10px}.stack tr.yr td::before{content:none}}
+</style>
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2><span class="ic" aria-hidden="true"><svg><use href="#i-music"/></svg></span>날짜별 곡 목록</h2>
+  <p class="lead"><span class="chip rep" style="margin:0">주황</span> 표시는 두 번 이상 부른 곡입니다. 회색 작은 글씨는 예배를 여는 찬송입니다.</p>
+  <div class="tools"><span class="sic" aria-hidden="true"><svg><use href="#i-search"/></svg></span><input id="q" type="search" placeholder="곡 이름으로 찾기 (예: 주 앞에 엎드려)" aria-label="곡 이름으로 찾기"></div>
+  <div style="background:#fff;border-radius:16px;padding:4px 14px">
+  <table class="stack"><thead><tr><th>주일</th><th>경배와 찬양</th><th>설교 후 찬송</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="empty" id="empty" hidden>찾는 곡이 없습니다.</div>
+  </div>
+</div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.evc{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.evc .when{font-size:13px;color:var(--sky);font-weight:600}
+@media(max-width:700px){.ev{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <h2><span class="ic" aria-hidden="true"><svg><use href="#i-church"/></svg></span>특별집회와 연합예배</h2>
+  <p class="lead">'주일 파워포인트' 폴더에 함께 있던 집회 PPT입니다. 날짜는 파일이 마지막으로 저장된 날을 기준으로 잡았습니다.</p>
+  <div class="ev" id="ev"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px}
+.card ul{margin:10px 0 0;padding-left:1.1em}.card li{margin:6px 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="card">
+    <h2><span class="ic" aria-hidden="true"><svg><use href="#i-info"/></svg></span>함께 알아 두실 점</h2>
+    <ul>
+      <li>2022~2023년 PPT는 파일 이름에 날짜가 없어서, <b>파일이 마지막으로 저장된 날</b>로 주일을 정했습니다. 대부분 토요일 밤이나 주일 아침에 저장되어 있었습니다.</li>
+      <li>같은 내용의 파일이 여러 개 있으면 하나만 넣었습니다. 예: 「주일예배 (2)」와 「(3)」, 「원본 (5)」와 「(6)」.</li>
+      <li>2023년까지는 예배를 <b>여는 찬송</b>(찬송가)이 따로 있어서 표에 작은 글씨로 넣었습니다. 2026년 11월부터는 매주 「한결같은 주의 사랑이」로 엽니다.</li>
+      <li>「보좌 앞에 나의 삶이」는 「예수 나의 첫사랑 되시네」의 한 부분이라 한 곡으로 셌습니다.</li>
+      <li>10/11(2026)은 PPT가 없어서 「2026.10.11 찬양콘티」 악보 PDF로 채웠습니다.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2><span class="ic" aria-hidden="true"><svg><use href="#i-alert"/></svg></span>확인이 필요한 부분</h2>
+    <ul>
+      <li><b>2022/2/13</b> · 찬양 슬라이드가 그림으로 되어 있어 곡 이름을 읽지 못했습니다.</li>
+      <li><b>2023/3/19</b> · 말씀봉독이 3/12와 같은 본문(약 5:7-11)이라, 이 주일 날짜가 맞는지 확인이 필요합니다.</li>
+      <li><b>2026/8/9, 9/13</b> · 앞 주일 파일과 내용이 똑같습니다.</li>
+      <li><b>2026/8/16</b> · PPT가 없습니다. 「8월16일 설교」 파일에는 설교 슬라이드만 있습니다.</li>
+      <li><b>2026/8/30</b> · 파일이 1~3GB라서 열지 못했습니다.</li>
+      <li><b>2026/11/8</b> · 설교 후 찬송 자리에 제목 슬라이드만 있습니다.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap note">2026년 7/12~10/25: 맥북 다운로드 폴더 PPT · 그 밖의 주일과 집회: 아이맥 다운로드 폴더와 '주일 파워포인트' 폴더 · 2026년 12월 9일 정리</div></footer>
+
+<script>
+{
+const W=[
+ {y:2022,d:'2/13',src:'im',o:'만 입이 내게 있으면',s:[],why:'찬양 슬라이드가 그림이라 곡명 확인 못 함'},
+ {y:2022,d:'12/18',src:'im',o:'오 베들레헴 작은 골',s:['주 앞에 엎드려','예수 사랑하심은','나의 주 나의 하나님이여'],p:'주님의 성령 지금 이곳에'},
+ {y:2022,d:'12/25',src:'im',sub:'성탄주일',o:'저 들 밖에 한밤중에',s:['당신은 영광의 왕','참 반가운 성도여','천사들의 노래가','기쁘다 구주 오셨네','천사 찬송하기를','그 맑고 환한 밤중에'],p:'사랑의 종소리'},
+ {y:2023,d:'1/1',src:'im',sub:'신년주일',o:'시온의 영광이 빛나는 아침',s:['주 앞에 엎드려','주 예수 내 맘에 들어와 계신 후','예수로 나의 구주 삼고'],p:'여기에 모인 우리'},
+ {y:2023,d:'1/8',src:'im',o:'시온의 영광이 빛나는 아침',s:['약할 때 강함 되시네','내 진정 사모하는','내 구주 예수를 더욱 사랑'],p:'정결한 맘 주시옵소서'},
+ {y:2023,d:'1/15',src:'im',o:'시온의 영광이 빛나는 아침',s:['주께 와 엎드려','갈 길을 밝히 보이시니','나의 모습 나의 소유'],p:'주가 보이신 생명의 길'},
+ {y:2023,d:'1/22',src:'im',o:'시온의 영광이 빛나는 아침',s:['은혜로다 (시작됐네 우리 주님의 능력이)','주를 찬양 손을 들고 찬양','그 크신 하나님의 사랑'],p:'주 예수보다 더 귀한 것은 없네'},
+ {y:2023,d:'1/29',src:'im',o:'시온의 영광이 빛나는 아침',s:['주님 큰 영광 받으소서','천성을 향해 가는 성도들아','오직 주님만'],p:'주님만 주님만 사랑하리'},
+ {y:2023,d:'2/5',src:'im',o:'영광의 왕께 다 경배하며',s:['목마른 사슴','구주의 십자가 보혈로','예수로 나의 구주 삼고'],p:'나 무엇과도 주님을 바꾸지 않으리'},
+ {y:2023,d:'2/12',src:'im',o:'영광의 왕께 다 경배하며',s:['나를 지으신 주님','주의 음성을 내가 들으니','주께 가까이 날 이끄소서'],p:'주가 보이신 생명의 길'},
+ {y:2023,d:'2/19',src:'im',o:'영광의 왕께 다 경배하며',s:['주의 보좌로 나아갈 때에','내 진정 사모하는','너 예수께 조용히 나가'],p:'주님 내가 여기 있사오니'},
+ {y:2023,d:'2/26',src:'im',o:'영광의 왕께 다 경배하며',s:['주 안에 있는 나에게','주 사랑해요 온 맘 다하여','주님만 주님만 사랑하리'],p:'나의 모습 나의 소유'},
+ {y:2023,d:'3/5',src:'im',o:'빛나고 높은 보좌와',s:['찬양의 제사 드리며','주의 친절한 팔에 안기세','하나님은 너를 지키시는 자'],p:'내게 있는 모든 것을'},
+ {y:2023,d:'3/12',src:'im',o:'빛나고 높은 보좌와',s:['좋으신 하나님','나의 죄를 씻기는 (예수의 피밖에 없네)','주님 곁으로 날 이끄소서'],p:'주님의 마음을 본받는 자'},
+ {y:2023,d:'3/19',src:'im',o:'빛나고 높은 보좌와',s:['지존하신 주님 이름 앞에','슬픈 마음 있는 사람','나의 마음을 정금과 같이'],p:'우리 함께 기도해'},
+ {y:2023,d:'3/26',src:'im',o:'빛나고 높은 보좌와',s:['왕이신 하나님 높임을 받으소서','감사로 제사 드리는 자','오직 주의 사랑에 매여'],p:'어서 돌아오오'},
+ {y:2023,d:'4/2',src:'im',o:'거룩하신 주 하나님',s:['우리 함께 기도해','난 예수가 좋다오','주의 사랑을 주의 선하심을'],p:'우리 보좌 앞에 모였네'},
+ {y:2023,d:'4/9',src:'im',sub:'부활주일',o:'거룩하신 주 하나님',s:['영광의 주님 찬양하세','주 하나님 독생자 예수 (살아계신 주)','주의 이름 높이며','주 보혈 날 정결케 하고'],p:'주 보혈 날 정결케 하고'},
+ {y:2023,d:'4/16',src:'im',sub:'창립 9주년 감사예배',o:'거룩하신 주 하나님',s:['찬양의 제사 드리며','기뻐하며 왕께 노래 부르리','주와 같이 길 가는 것','모든 것이 은혜'],p:'주가 일하시네'},
+ {y:2023,d:'4/23',src:'im',o:'거룩하신 주 하나님',s:['하늘의 해와 달들아','주의 친절한 팔에 안기세','내 영혼의 그윽히 깊은 데서'],p:'주 하나님 지으신 모든 세계'},
+ {y:2023,d:'4/30',src:'im',o:'거룩하신 주 하나님',s:['여호와를 즐거이 불러','잠시 세상에 내가 살면서','주님 곁으로 날 이끄소서'],p:'항상 진실케'},
+ {y:2023,d:'5/7',src:'im',sub:'어린이주일',o:'예수께로 가면',s:['사랑하는 나의 아버지','주는 나를 기르시는 목자','예수 사랑하심은','지금까지 지내온 것'],p:'나의 사랑하는 책'},
+ {y:2023,d:'5/14',src:'im',o:'만 입이 내게 있으면',s:['주 앞에 엎드려','주 사랑해요 온 맘 다하여','내 영이 주를 찬양합니다','주님 마음 내게 주소서'],p:'나의 맘 받으소서'},
+ {y:2023,d:'5/28',src:'im',o:'만 입이 내게 있으면',s:['태산을 넘어 험곡에 가도','주와 같이 길 가는 것','세상 흔들리고 (오직 믿음으로)'],p:'나 무엇과도 주님을 바꾸지 않으리'},
+ {y:2023,d:'6/4',src:'im',o:'만 입이 내게 있으면',s:['하나님은 너를 지키시는 자','주 나의 모습 보네','꽃들도 (이 곳에 생명샘 솟아나)'],p:'나 무엇과도 주님을 바꾸지 않으리'},
+ {y:2023,d:'6/11',src:'im',o:'홀로 한 분 하나님께',s:['주께 와 엎드려','다 와서 찬양해','경배하리 내 온 맘 다해','마음의 예배 (찬양의 열기 모두 끝나면)'],p:'주님 큰 영광 받으소서'},
+ {y:2025,d:'1/26',src:'im',s:['우리 보좌 앞에 모였네','주 사랑해요 온 맘 다하여','주님 마음 내게 주소서'],p:'주 안에 우린 하나',note:'특송 박규현'},
+ {y:2025,d:'2/2',src:'im',s:['하나님이시여','아무것도 두려워 말라','성령이 오셨네','예수 열방의 소망'],p:'주 안에 우린 하나',note:'특송 신수아 · 주의 만찬'},
+ {y:2026,d:'7/12',src:'mb',s:['당신은 영광의 왕','호산나 다윗의 자손께','예배합니다 찬양합니다','나를 향한 주의 사랑','주 사랑해요 온 맘 다하여','주를 향한 나의 사랑을'],p:'주님 말씀하시면'},
+ {y:2026,d:'7/19',src:'mb',s:['갈 길을 밝히 보이시니','변찮는 주님의 사랑과','우리 가는 길 속에'],p:'하나님은 너를 지키시는 자'},
+ {y:2026,d:'8/2',src:'mb',s:['창조의 아버지','내 맘의 눈을 여소서','여호와 이레 (날이 저물어 갈 때)'],p:'주님 뜻대로 살기로 했네'},
+ {y:2026,d:'8/9',src:'dup',same:'8/2'},
+ {y:2026,d:'8/16',src:'none',why:'PPT 없음 (설교 슬라이드만 있음)'},
+ {y:2026,d:'8/23',src:'mb',s:['내 구주 예수님','보라 너희는 두려워 말고','내 영혼의 그윽히 깊은 데서','오직 주님만'],p:'주님 말씀하시면'},
+ {y:2026,d:'8/30',src:'none',why:'파일이 커서 열지 못함'},
+ {y:2026,d:'9/6',src:'mb',s:['주님 큰 영광 받으소서','주의 음성을 내가 들으니','나는 주만 높이리 (오직 우리 주께)','내 영혼의 그윽히 깊은 데서'],p:'주님 말씀하시면'},
+ {y:2026,d:'9/13',src:'dup',same:'9/6'},
+ {y:2026,d:'9/20',src:'mb',s:['온 땅의 주인 되신 주님이','예수 나의 첫사랑 되시네','오직 주의 사랑에 매여'],p:'주님 말씀하시면'},
+ {y:2026,d:'9/27',src:'mb',s:['주 나의 모습 보네','영광의 주님 찬양하세','찬양 받기에 합당하신 주님','모든 것이 은혜'],p:'주님 말씀하시면'},
+ {y:2026,d:'10/4',src:'mb',s:['우리 보좌 앞에 모였네','성령이여 임하소서','불을 내려주소서','모든 상황 속에서'],p:'주님 말씀하시면'},
+ {y:2026,d:'10/11',src:'kt',sub:'찬양 콘티',s:['영광의 주님 찬양하세','찬양하세','기대'],p:''},
+ {y:2026,d:'10/18',src:'mb',s:['온 땅의 주인 되신 주님이','빈들에 마른 풀 같이','예수 나의 좋은 치료자','목마른 나의 영혼'],p:'주님 말씀하시면'},
+ {y:2026,d:'10/25',src:'mb',sub:'푸른나무교회 연합예배',s:['주의 보좌로 나아갈 때에','내 안에 부어 주소서','나의 가장 낮은 마음','우리 보좌 앞에 모였네'],p:'주님 말씀하시면'},
+ {y:2026,d:'11/1',src:'im',s:['예수 우리 왕이여','주 이름 찬양','믿음 따라 (믿음이 모든 것을 이기네)','주님 제 마음이 너무 둔해서','부르신 곳에서'],p:'주님 말씀하시면'},
+ {y:2026,d:'11/8',src:'im',s:['예수 열방의 소망','새 힘 얻으리','주는 나를 기르시는 목자','주의 영원하신 팔'],p:'',pn:'가사 없음 · 축도 뒤 「먼저 그 나라와 의를 구하라」'},
+ {y:2026,d:'11/15',src:'im',sub:'추수감사주일',s:['주 앞에 엎드려','여호와를 즐거이 불러','내 맘의 눈을 여소서','감사하신 하나님 에벤에셀 하나님'],p:'날 구원하신 주 감사'},
+ {y:2026,d:'11/22',src:'im',s:['주님 뜻대로 살기로 했네','주 이름 찬양','나의 사랑 너는 어여쁘고','주님의 나라와 뜻이'],p:'사랑은 언제나 오래참고'},
+ {y:2026,d:'11/29',src:'im',s:['주 예수의 이름 높이세','주님의 영광 나타나셨네','하나님은 너를 만드신 분','눈을 들어 산을 보아라'],p:'슬픈 마음 있는 사람'},
+ {y:2026,d:'12/6',src:'im',s:['내 눈 주의 영광을 보네','내 맘의 눈을 여소서','일어나라 주의 백성','예수 나의 첫사랑 되시네'],p:'주가 보이신 생명의 길'},
+ {y:2026,d:'12/13',src:'im',s:['주님 큰 영광 받으소서','예수로 나의 구주 삼고','주의 음성을 내가 들으니','주가 보이신 생명의 길'],p:'주와 같이 길 가는 것'}
+];
+const EV=[
+ {w:'2022년 4월 11일',t:'고난주간 연합 특별기도회',s:['만왕의 왕 내 주께서','나를 지으신 주님','저 높은 곳을 향하여']},
+ {w:'2022년 4월 14일',t:'고난주간 찬양',s:['예수 십자가에 흘린 피로써','십자가를 질 수 있나','은혜']},
+ {w:'4월 13일 (연도 모름)',t:'찬양 (0413찬양ppt)',s:['다 표현 못 해도','약할 때 강함 되시네','주 달려 죽은 십자가']},
+ {w:'2022년 9월',t:'유스비전컴 찬양',s:['하나님의 부르심','나 기뻐하리','하늘 위에 주님 밖에','생명 주께 있네','내 모든 삶의 행동 주 안에','은혜']},
+ {w:'2023년 3월 24일 저녁',t:'옹달샘 캠프 1일차',s:['은혜로다','놀라우신 은혜','주 신실하심 놀라워','날 깨우시네','I Will Run to You','외치네 깊은 곳에서','내 모습 이대로','시선','우리 함께 기도해']},
+ {w:'2023년 3월 25일 오전',t:'옹달샘 캠프 2일차',s:['찬양의 제사 드리며','주 신실하심 놀라워','날 깨우시네','성령의 불타는 교회','I Will Run to You','외치네 깊은 곳에서','시선','내가 주인 삼은','그 사랑']},
+ {w:'2023년 3월 25일 저녁',t:'옹달샘 캠프 2일차',s:['외치네 깊은 곳에서','날 깨우시네','I Will Run to You','놀라우신 은혜','내 마음 다해','내 모습 이대로','내 삶 드리리','부르신 곳에서','전능하신 나의 주 하나님','나는 믿네']},
+ {w:'2023년 4월 3일',t:'고난주간 연합기도회',s:['유월절 어린양의 피로 (난 주 보혈 아래 있네)','보혈을 지나']},
+ {w:'2023년 4월 6일',t:'겟세마네 기도',s:['겟세마네 기도 (오세광)']},
+ {w:'2023년 6월',t:'장년 연합 찬양 기도회',s:['내 맘의 눈을 여소서','멈출 수 없네','마지막 날에','불을 내려주소서','하나님의 은혜','주만 바라볼찌라','부족함 없네']}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=t=>t.replace(/\s*\(.*\)/,'').replace(/\s/g,'');
+const nm=t=>t.replace(/\s*\(.*\)/,'');
+const lab={mb:'맥북',im:'아이맥',kt:'콘티',dup:'같은 파일',none:'없음'};
+const YRS=[...new Set(W.map(w=>w.y))];
+let cur='all';
+const yb=document.getElementById('years');
+yb.innerHTML=['all',...YRS].map(y=>`<button type="button" data-y="${y}" aria-pressed="${y==='all'}">${y==='all'?'전체':y+'년'}</button>`).join('');
+function tally(list){const c={},w={},n={};list.forEach(x=>{if(!x.s||!x.s.length&&!x.p)return;[...x.s,...(x.p?[x.p]:[])].forEach(t=>{const k=key(t);c[k]=(c[k]||0)+1;(w[k]=w[k]||[]).push((cur==='all'?String(x.y).slice(2)+'/':'')+x.d);n[k]=n[k]||nm(t)})});return{c,w,n}}
+const allT=(()=>{const c={};W.forEach(x=>{if(!x.s)return;[...x.s,...(x.p?[x.p]:[])].forEach(t=>{const k=key(t);c[k]=(c[k]||0)+1})});return c})();
+const rep=k=>allT[k]>1;
+const chip=(t,c)=>`<span class="chip${rep(key(t))?' rep':''}${c?' '+c:''}">${esc(t)}</span>`;
+const id=w=>`w${w.y}-${w.d.replace('/','-')}`;
+function render(){
+  const L=cur==='all'?W:W.filter(w=>w.y==cur);
+  const T=tally(L),ks=Object.keys(T.c);
+  document.getElementById('stats').innerHTML=[[L.length,'주일'],[L.filter(w=>w.s&&w.s.length).length,'곡 목록 확인'],[ks.length,'서로 다른 곡'],[ks.filter(k=>T.c[k]>1).length,'두 번 이상 부른 곡']].map(([n,l])=>`<div class="st"><b>${n}</b><span>${l}</span></div>`).join('');
+  document.getElementById('strip').innerHTML=L.map(w=>`<a class="day ${w.src}" href="#${id(w)}"><b>${w.d}</b>${cur==='all'?w.y:lab[w.src]}</a>`).join('');
+  const top=ks.filter(k=>T.c[k]>1).sort((a,b)=>T.c[b]-T.c[a]||T.n[a].localeCompare(T.n[b],'ko')).slice(0,16);
+  const max=top.length?T.c[top[0]]:1,pm=key('주님 말씀하시면');
+  document.getElementById('rankLead').textContent=(cur==='all'?'전체 기간':cur+'년')+' 경배와 찬양 시간과 설교 후 찬송을 합쳐 셌습니다. 여는 찬송과 앞 주일과 같은 파일은 세지 않았습니다.';
+  document.getElementById('rank').innerHTML=top.length?top.map(k=>`<div class="row${k===pm?' pm':''}"><div>${esc(T.n[k])}<small>${k===pm?'설교 후 찬송 · ':''}${T.w[k].join(', ')}</small></div><div class="bar"><i style="width:${T.c[k]/max*100}%"></i></div><em>${T.c[k]}회</em></div>`).join(''):'<p class="note">이 해에는 두 번 이상 부른 곡이 없습니다.</p>';
+  renderAbc(L);
+  let h='',py=0;
+  L.forEach(w=>{
+    if(w.y!==py){h+=`<tr class="yr" data-t="@"><td colspan="3">${w.y}년</td></tr>`;py=w.y}
+    const sub=[w.sub,w.note].filter(Boolean).map(x=>`<small>${esc(x)}</small>`).join('');
+    const op=w.o?`<span class="open">여는 찬송 · ${esc(w.o)}</span>`:'';
+    if(w.src==='dup'){h+=`<tr id="${id(w)}" data-t=""><td class="d">${w.d}<small>같은 파일</small></td><td class="note">${w.same}과 같은 파일 (곡 동일)</td><td class="note">${w.same}과 같음</td></tr>`;return}
+    if(!w.s||!w.s.length){h+=`<tr id="${id(w)}" data-t="${esc((w.o||'').replace(/\s/g,''))}"><td class="d">${w.d}${sub}</td><td>${op}<span class="note">${esc(w.why||'')}</span></td><td></td></tr>`;return}
+    h+=`<tr id="${id(w)}" data-t="${esc([w.o||'',...w.s,w.p||''].join('').replace(/\s/g,''))}"><td class="d">${w.d}${sub}</td><td>${op}${w.s.map(t=>chip(t)).join('')}</td><td>${w.p?chip(w.p,'pc'):`<span class="note">${esc(w.pn||'—')}</span>`}</td></tr>`;
+  });
+  document.getElementById('tb').innerHTML=h;filter();
+  [...yb.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.y==String(cur)));
+}
+const q=document.getElementById('q'),em=document.getElementById('empty');
+function filter(){const v=q.value.replace(/\s/g,'');let n=0;const rows=[...document.querySelectorAll('#tb tr')];rows.forEach(r=>{if(r.dataset.t==='@')return;const on=!v||r.dataset.t.includes(v);r.hidden=!on;if(on)n++});rows.filter(r=>r.dataset.t==='@').forEach(r=>{let x=r.nextElementSibling,any=false;while(x&&x.dataset.t!=='@'){if(!x.hidden)any=true;x=x.nextElementSibling}r.hidden=!any});em.hidden=n>0}
+q.addEventListener('input',filter);
+yb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.y==='all'?'all':+b.dataset.y;render()});
+function renderAbc(L){
+  const c={},n={};const add=t=>{if(!t)return;const k=key(t);c[k]=(c[k]||0)+1;n[k]=n[k]||nm(t)};
+  L.forEach(w=>{if(!w.s)return;add(w.o);w.s.forEach(add);add(w.p)});
+  if(cur==='all')EV.forEach(e=>e.s.forEach(add));
+  const CH='ㄱㄱㄴㄷㄷㄹㅁㅂㅂㅅㅅㅇㅈㅈㅊㅋㅌㅍㅎ';
+  const ini=t=>{const x=t.charCodeAt(0);return x>=0xAC00&&x<=0xD7A3?CH[Math.floor((x-0xAC00)/588)]:'A-Z'};
+  const ks=Object.keys(c).sort((a,b)=>n[a].localeCompare(n[b],'ko'));
+  const g={};ks.forEach(k=>{const i=ini(n[k]);(g[i]=g[i]||[]).push(k)});
+  const order=[...new Set(CH)].filter(i=>g[i]).concat(g['A-Z']?['A-Z']:[]);
+  document.getElementById('abcLead').textContent=(cur==='all'?'전체 기간':cur+'년')+' 동안 부른 곡 '+ks.length+'곡입니다'+(cur==='all'?' (여는 찬송·설교 후 찬송·특별집회 포함)':' (여는 찬송·설교 후 찬송 포함)')+'. 곡을 누르면 아래 날짜별 목록에서 찾아 줍니다.';
+  document.getElementById('jump').innerHTML=order.map(i=>`<a href="#g-${i}">${i}</a>`).join('');
+  document.getElementById('abc').innerHTML=order.map(i=>`<div class="grp" id="g-${i}"><h3>${i}</h3><ul>${g[i].map(k=>`<li class="${c[k]>1?'hot':''}"><button type="button" data-k="${esc(n[k])}">${esc(n[k])}</button><em>${c[k]}회</em></li>`).join('')}</ul></div>`).join('');
+}
+document.getElementById('abc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q.value=b.dataset.k;filter();document.getElementById('q').scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('ev').innerHTML=EV.map(e=>`<div class="evc"><div class="when"><svg style="width:15px;height:15px;vertical-align:-2px;margin-right:4px"><use href="#i-mic"/></svg>${esc(e.w)}</div><h3>${esc(e.t)}</h3><div>${e.s.map(t=>chip(t)).join('')}</div></div>`).join('');
+render();
+}
+</script>
+</body>
+</html>
